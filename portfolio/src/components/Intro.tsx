@@ -122,7 +122,7 @@ const Intro = ({ onComplete }: IntroProps) => {
             </div>
 
             <div className="intro-content relative text-center">
-                <p className="intro-subtitle mb-5 text-sm md:text-base tracking-[0.35em] uppercase text-indigo-300">
+                <p className="intro-subtitle mb-5 text-sm md:text-base tracking-[0.35em] uppercase text-[#6366F1]">
                     Welcome to my portfolio
                 </p>
 
@@ -130,9 +130,9 @@ const Intro = ({ onComplete }: IntroProps) => {
                     ROHAN
                 </h1>
 
-                <div className="intro-line mx-auto mt-5 h-[2px] w-40 md:w-64 bg-gradient-to-r from-indigo-500 via-cyan-400 to-purple-500" />
+                <div className="intro-line mx-auto mt-5 h-[2px] w-40 md:w-64 bg-[#6366F1]" />
 
-                <h2 className="intro-role mt-5 text-xl md:text-3xl font-semibold tracking-[0.15em] uppercase bg-gradient-to-r from-indigo-400 via-cyan-300 to-purple-400 bg-clip-text text-transparent">
+                <h2 className="intro-role mt-5 text-xl md:text-3xl font-semibold tracking-[0.15em] uppercase text-[#6366F1]">
                     Fullstack Developer
                 </h2>
 

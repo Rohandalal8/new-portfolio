@@ -43,7 +43,7 @@ const ContactExperience = () => {
                 position={[5, 3, -2]}
                 intensity={3}
                 distance={10}
-                color="#38bdf8"
+                color="#6366F1"
             />
 
             {/* Front fill - prevents black crush */}

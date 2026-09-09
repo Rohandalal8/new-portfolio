@@ -60,10 +60,7 @@ const ScrollProgress = () => {
                     w-full
                     h-0
                     rounded-full
-                    bg-gradient-to-b
-                    from-blue-400
-                    via-indigo-500
-                    to-purple-500
+                    bg-[#6366F1]
                     shadow-[0_0_8px_rgba(99,102,241,0.8)]
                 "
             />

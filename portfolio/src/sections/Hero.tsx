@@ -49,20 +49,20 @@ const Hero = () => {
                 <header className="flex flex-col justify-center md:w-[55%]">
                     <div className="flex flex-col gap-7">
                         <div className="hero-text">
-                            <h1 className="text-white-50">Shaping
+                            <h1 className="text-[#6366F1]">Shaping
                                 <span className="slide">
                                     <span className="wrapper">
                                         {words.map((word) => (
                                             <span key={word.text} className="flex items-center md:gap-3 gap-1 pb-2">
-                                                <img src={word.imgPath} alt={word.text} className="xl:size-12 md:size-10 size-7 md:p-2 p-1 rounded-full bg-white-50" />
+                                                <img src={word.imgPath} alt={word.text} className="xl:size-12 md:size-10 size-7 md:p-2 p-1 rounded-full bg-[#6366F1]" />
                                                 <span>{word.text}</span>
                                             </span>
                                         ))}
                                     </span>
                                 </span>
                             </h1>
-                            <h1 className="text-white-50">into Real Projects</h1>
-                            <h1 className="text-white-50">that Deliver Results</h1>
+                            <h1 className="text-[#6366F1]">into Real Projects</h1>
+                            <h1 className="text-[#6366F1]">that Deliver Results</h1>
                         </div>
                         <p className="description text-white-50 md:text-xl relative z-10 pointer-events-none">
                             Hi, I'm Rohan, a Full Stack Developer with a passion for crafting innovative digital experiences.
