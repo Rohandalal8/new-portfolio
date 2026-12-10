@@ -172,9 +172,9 @@ const Projects = () => {
 
                     <div className="project-wrapper group mt-5 md:mt-0" ref={project3Ref} onMouseEnter={() => handleProjectHover(3)}>
                         <div className="image-wrapper relative">
-                            <img src="/images/project3.png" alt="Rydo" />
+                            <img src="/images/project3.png" alt="Cravio" />
                             <a
-                                href="https://github.com/Rohandalal8/Rydo"
+                                href="https://cravioo.vercel.app"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="absolute top-4 right-4 z-20 flex h-12 w-12 items-center justify-center rounded-full bg-white/10 backdrop-blur-md text-black opacity-100 xl:opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 hover:scale-110"
@@ -183,10 +183,10 @@ const Projects = () => {
                             </a>
                         </div>
                         <div className="text-content">
-                            <h2>Rydo</h2>
+                            <h2>Cravio</h2>
                         </div>
                         <div className="text-sm group-hover:text-white-50 group-hover:px-4 pb-5 transition-all duration-300">
-                            <p>Rydo is a full-stack ride-booking platform that allows users to book rides, choose pickup and drop-off locations, and manage their trips through a seamless and intuitive interface. It focuses on delivering a smooth, responsive, and user-friendly experience for everyday transportation.</p>
+                            <p>Cravio is a food delivery platform where users can explore restaurants, browse menus, and order their favorite meals with ease. Its intuitive experience makes discovering food and getting it delivered simple and convenient.</p>
                         </div>
                     </div>
                 </div>
