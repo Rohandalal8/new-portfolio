@@ -164,7 +164,7 @@ section {
     @apply w-full px-5 xl:px-45 flex items-center justify-center;
 
     .showcaselayout {
-      @apply flex md:flex-row flex-col gap-5 justify-between;
+      @apply grid md:grid-cols-3 gap-5;
     }
 
     .project-wrapper {
