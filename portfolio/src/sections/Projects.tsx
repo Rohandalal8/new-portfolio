@@ -128,7 +128,7 @@ const Projects = () => {
                         aria-label="Scroll to previous project"
                         aria-controls="projects-carousel"
                         onClick={() => scrollProjects(-1)}
-                        className="group absolute left-2 top-48 z-20 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-slate-950/85 text-white shadow-[0_8px_28px_rgba(0,0,0,0.55)] backdrop-blur-xl transition-all duration-300 hover:scale-110 hover:border-indigo-300/70 hover:bg-indigo-500/90 hover:shadow-[0_0_24px_rgba(99,102,241,0.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300 md:top-[15vh] xl:top-[20vh]"
+                        className="group absolute left-2 top-48 z-20 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-slate-950/85 text-white shadow-[inset_0_2px_8px_rgba(99,102,241,0.3),inset_0_-4px_8px_rgba(0,0,0,0.8)] backdrop-blur-xl transition-all duration-300 hover:scale-110 hover:border-indigo-300/70 hover:bg-indigo-500/90 hover:shadow-[inset_0_2px_12px_rgba(165,180,252,0.45),inset_0_-4px_10px_rgba(0,0,0,0.7)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300 md:top-[15vh] xl:top-[20vh]"
                     >
                         <ChevronLeft size={22} strokeWidth={2.5} aria-hidden="true" />
                     </button>
@@ -137,7 +137,7 @@ const Projects = () => {
                         aria-label="Scroll to next project"
                         aria-controls="projects-carousel"
                         onClick={() => scrollProjects(1)}
-                        className="group absolute right-2 top-48 z-20 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-slate-950/85 text-white shadow-[0_8px_28px_rgba(0,0,0,0.55)] backdrop-blur-xl transition-all duration-300 hover:scale-110 hover:border-indigo-300/70 hover:bg-indigo-500/90 hover:shadow-[0_0_24px_rgba(99,102,241,0.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300 md:top-[15vh] xl:top-[20vh]"
+                        className="group absolute right-2 top-48 z-20 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-slate-950/85 text-white shadow-[inset_0_2px_8px_rgba(99,102,241,0.3),inset_0_-4px_8px_rgba(0,0,0,0.8)] backdrop-blur-xl transition-all duration-300 hover:scale-110 hover:border-indigo-300/70 hover:bg-indigo-500/90 hover:shadow-[inset_0_2px_12px_rgba(165,180,252,0.45),inset_0_-4px_10px_rgba(0,0,0,0.7)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300 md:top-[15vh] xl:top-[20vh]"
                     >
                         <ChevronRight size={22} strokeWidth={2.5} aria-hidden="true" />
                     </button>
