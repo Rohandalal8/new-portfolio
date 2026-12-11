@@ -1,4 +1,5 @@
 import { useRef } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -6,103 +7,32 @@ import { useGSAP } from "@gsap/react";
 gsap.registerPlugin(ScrollTrigger);
 
 const Projects = () => {
-    const sectionRef = useRef(null);
-    const project1Ref = useRef(null);
-    const project2Ref = useRef(null);
-    const project3Ref = useRef(null);
+    const sectionRef = useRef<HTMLElement | null>(null);
+    const carouselRef = useRef<HTMLDivElement | null>(null);
+    const projectRefs = useRef<Array<HTMLDivElement | null>>([]);
 
     const handleProjectHover = (project: number) => {
-        const project1 = project1Ref.current;
-        const project2 = project2Ref.current;
-        const project3 = project3Ref.current;
+        const offsets = [
+            [0, 0, -20, 0],
+            [0, 0, 0, 0],
+            [20, 0, 0, 0],
+            [0, 0, 0, 0],
+        ][project - 1];
 
-        if (!project1 || !project2 || !project3) return;
-
-        // Hivbnb hover
-        if (project === 1) {
-            gsap.to(project1, {
-                scale: 1.05,
-                x: 0,
+        projectRefs.current.forEach((card, index) => {
+            if (!card) return;
+            gsap.to(card, {
+                scale: index === project - 1 ? 1.05 : 0.95,
+                x: offsets[index],
                 duration: 0.5,
                 ease: "power3.out",
             });
-
-            gsap.to(project2, {
-                scale: 0.95,
-                x: 0,
-                duration: 0.5,
-                ease: "power3.out",
-            });
-
-            gsap.to(project3, {
-                scale: 0.95,
-                x: -20,
-                duration: 0.5,
-                ease: "power3.out",
-            });
-        }
-
-        // Prime Nova hover
-        if (project === 2) {
-            gsap.to(project1, {
-                scale: 0.95,
-                x: 0,
-                duration: 0.5,
-                ease: "power3.out",
-            });
-
-            gsap.to(project2, {
-                scale: 1.05,
-                x: 0,
-                duration: 0.5,
-                ease: "power3.out",
-            });
-
-            gsap.to(project3, {
-                scale: 0.95,
-                x: 0,
-                duration: 0.5,
-                ease: "power3.out",
-            });
-        }
-
-        // Rydo hover
-        if (project === 3) {
-            gsap.to(project1, {
-                scale: 0.95,
-                x: 20,
-                duration: 0.5,
-                ease: "power3.out",
-            });
-
-            gsap.to(project2, {
-                scale: 0.95,
-                x: 0,
-                duration: 0.5,
-                ease: "power3.out",
-            });
-
-            gsap.to(project3, {
-                scale: 1.05,
-                x: 0,
-                duration: 0.5,
-                ease: "power3.out",
-            });
-        }
+        });
     };
 
-    // -----------------------------
-    // RESET WHEN MOUSE LEAVES
-    // -----------------------------
-
     const handleMouseLeave = () => {
-        const project1 = project1Ref.current;
-        const project2 = project2Ref.current;
-        const project3 = project3Ref.current;
-
-        if (!project1 || !project2 || !project3) return;
-
-        gsap.to([project1, project2, project3], {
+        const projects = projectRefs.current.filter((card) => card !== null);
+        gsap.to(projects, {
             scale: 1,
             x: 0,
             duration: 0.5,
@@ -110,11 +40,21 @@ const Projects = () => {
         });
     };
 
+    const scrollProjects = (direction: -1 | 1) => {
+        const carousel = carouselRef.current;
+        const firstProject = carousel?.firstElementChild;
+        if (!carousel || !(firstProject instanceof HTMLElement)) return;
+
+        const gap = Number.parseFloat(window.getComputedStyle(carousel).columnGap) || 0;
+        carousel.scrollBy({
+            left: direction * (firstProject.offsetWidth + gap),
+            behavior: "smooth",
+        });
+    };
 
     useGSAP(() => {
-        const projects = [project1Ref.current, project2Ref.current, project3Ref.current];
-
-        projects.forEach((card, index) => {
+        projectRefs.current.forEach((card, index) => {
+            if (!card) return;
             gsap.fromTo(card, { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 1, delay: 0.2 * (index + 1), scrollTrigger: { trigger: card, start: "top bottom-=1" } });
         });
 
@@ -129,8 +69,8 @@ const Projects = () => {
                         PROJECTS
                     </p>
                 </div>
-                <div className="showcaselayout" onMouseLeave={handleMouseLeave}>
-                    <div className="project-wrapper group" ref={project1Ref} onMouseEnter={() => handleProjectHover(1)}>
+                <div className="showcaselayout" ref={carouselRef} onMouseLeave={handleMouseLeave}>
+                    <div className="project-wrapper group" ref={(element) => { projectRefs.current[0] = element; }} onMouseEnter={() => handleProjectHover(1)}>
                         <div className="image-wrapper relative">
                             <img src="/images/project1.png" alt="Hivbnb" />
                             <a
@@ -150,7 +90,7 @@ const Projects = () => {
                         </div>
                     </div>
 
-                    <div className="project-wrapper group mt-5 md:mt-0" ref={project2Ref} onMouseEnter={() => handleProjectHover(2)}>
+                    <div className="project-wrapper group" ref={(element) => { projectRefs.current[1] = element; }} onMouseEnter={() => handleProjectHover(2)}>
                         <div className="image-wrapper relative">
                             <img src="/images/project2.png" alt="Prime Nova" />
                             <a
@@ -170,7 +110,7 @@ const Projects = () => {
                         </div>
                     </div>
 
-                    <div className="project-wrapper group mt-5 md:mt-0" ref={project3Ref} onMouseEnter={() => handleProjectHover(3)}>
+                    <div className="project-wrapper group" ref={(element) => { projectRefs.current[2] = element; }} onMouseEnter={() => handleProjectHover(3)}>
                         <div className="image-wrapper relative">
                             <img src="/images/project3.png" alt="Cravio" />
                             <a
@@ -189,6 +129,36 @@ const Projects = () => {
                             <p>Cravio is a food delivery platform where users can explore restaurants, browse menus, and order their favorite meals with ease. Its intuitive experience makes discovering food and getting it delivered simple and convenient.</p>
                         </div>
                     </div>
+
+                    <div className="project-wrapper group" ref={(element) => { projectRefs.current[3] = element; }} onMouseEnter={() => handleProjectHover(4)}>
+                        <div className="image-wrapper relative">
+                            <img src="/images/project4.png" alt="MailGuard" />
+                        </div>
+                        <div className="text-content">
+                            <h2>MailGuard</h2>
+                        </div>
+                        <div className="text-sm group-hover:text-white-50 group-hover:px-4 pb-5 transition-all duration-300">
+                            <p>MailGuard connects with your Gmail to scan incoming emails and help identify spam and scam messages, making it easier to spot suspicious mail.</p>
+                        </div>
+                    </div>
+                </div>
+                <div className="mt-5 flex justify-end gap-3">
+                    <button
+                        type="button"
+                        aria-label="Scroll to previous project"
+                        onClick={() => scrollProjects(-1)}
+                        className="group flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-white/70 shadow-[0_8px_30px_rgba(0,0,0,0.25)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 hover:border-indigo-400/50 hover:bg-indigo-500/15 hover:text-white hover:shadow-[0_0_24px_rgba(99,102,241,0.3)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
+                    >
+                        <ChevronLeft size={20} aria-hidden="true" />
+                    </button>
+                    <button
+                        type="button"
+                        aria-label="Scroll to next project"
+                        onClick={() => scrollProjects(1)}
+                        className="group flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-white/70 shadow-[0_8px_30px_rgba(0,0,0,0.25)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 hover:border-indigo-400/50 hover:bg-indigo-500/15 hover:text-white hover:shadow-[0_0_24px_rgba(99,102,241,0.3)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
+                    >
+                        <ChevronRight size={20} aria-hidden="true" />
+                    </button>
                 </div>
             </div>
 

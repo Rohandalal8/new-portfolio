@@ -164,11 +164,25 @@ section {
     @apply w-full px-5 xl:px-45 flex items-center justify-center;
 
     .showcaselayout {
-      @apply grid md:grid-cols-3 gap-5;
+      @apply flex gap-5 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-6;
+      scrollbar-width: none;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
     }
 
     .project-wrapper {
-      @apply h-full flex flex-col justify-between gap-2 rounded-xl cursor-pointer hover:bg-[#6366f1]/10 hover:shadow-[0_0_30px_rgba(99,102,241,0.35)];
+      @apply h-full flex flex-col justify-between gap-2 rounded-xl cursor-pointer snap-start hover:bg-[#6366f1]/10 hover:shadow-[0_0_30px_rgba(99,102,241,0.35)];
+      flex: 0 0 100%;
+
+      @media (min-width: 768px) {
+        flex-basis: calc((100% - 1.25rem) / 2);
+      }
+
+      @media (min-width: 1280px) {
+        flex-basis: calc((100% - 2.5rem) / 3);
+      }
 
       .image-wrapper {
         @apply xl:h-[40vh] md:h-[30vh] h-96 relative overflow-hidden;
