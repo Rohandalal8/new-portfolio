@@ -41,7 +41,7 @@ const Projects = () => {
                     </p>
                 </div>
                 <div className="relative">
-                    <div className="showcaselayout" ref={carouselRef}>
+                    <div id="projects-carousel" className="showcaselayout" ref={carouselRef}>
                     <div className="project-wrapper group" ref={(element) => { projectRefs.current[0] = element; }}>
                         <div className="image-wrapper relative">
                             <img src="/images/project1.png" alt="Hivbnb" />
@@ -105,6 +105,15 @@ const Projects = () => {
                     <div className="project-wrapper group" ref={(element) => { projectRefs.current[3] = element; }}>
                         <div className="image-wrapper relative">
                             <img src="/images/project4.png" alt="MailGuard" />
+                            <a
+                                href="https://mailguardd.vercel.app"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="View MailGuard project"
+                                className="absolute top-4 right-4 z-20 flex h-12 w-12 items-center justify-center rounded-full bg-white/10 backdrop-blur-md text-black opacity-100 xl:opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 hover:scale-110"
+                            >
+                                <span className="text-xl">↗</span>
+                            </a>
                         </div>
                         <div className="text-content">
                             <h2>MailGuard</h2>
@@ -117,18 +126,20 @@ const Projects = () => {
                     <button
                         type="button"
                         aria-label="Scroll to previous project"
+                        aria-controls="projects-carousel"
                         onClick={() => scrollProjects(-1)}
-                        className="group absolute left-3 top-1/2 z-20 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-white/10 bg-white/[0.08] text-white/80 shadow-[0_8px_30px_rgba(0,0,0,0.35)] backdrop-blur-xl transition-all duration-300 hover:scale-110 hover:border-indigo-400/50 hover:bg-indigo-500/20 hover:text-white hover:shadow-[0_0_24px_rgba(99,102,241,0.4)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
+                        className="group absolute left-2 top-48 z-20 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-slate-950/85 text-white shadow-[0_8px_28px_rgba(0,0,0,0.55)] backdrop-blur-xl transition-all duration-300 hover:scale-110 hover:border-indigo-300/70 hover:bg-indigo-500/90 hover:shadow-[0_0_24px_rgba(99,102,241,0.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300 md:top-[15vh] xl:top-[20vh]"
                     >
-                        <ChevronLeft size={20} aria-hidden="true" />
+                        <ChevronLeft size={22} strokeWidth={2.5} aria-hidden="true" />
                     </button>
                     <button
                         type="button"
                         aria-label="Scroll to next project"
+                        aria-controls="projects-carousel"
                         onClick={() => scrollProjects(1)}
-                        className="group absolute right-3 top-1/2 z-20 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-white/10 bg-white/[0.08] text-white/80 shadow-[0_8px_30px_rgba(0,0,0,0.35)] backdrop-blur-xl transition-all duration-300 hover:scale-110 hover:border-indigo-400/50 hover:bg-indigo-500/20 hover:text-white hover:shadow-[0_0_24px_rgba(99,102,241,0.4)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
+                        className="group absolute right-2 top-48 z-20 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-slate-950/85 text-white shadow-[0_8px_28px_rgba(0,0,0,0.55)] backdrop-blur-xl transition-all duration-300 hover:scale-110 hover:border-indigo-300/70 hover:bg-indigo-500/90 hover:shadow-[0_0_24px_rgba(99,102,241,0.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300 md:top-[15vh] xl:top-[20vh]"
                     >
-                        <ChevronRight size={20} aria-hidden="true" />
+                        <ChevronRight size={22} strokeWidth={2.5} aria-hidden="true" />
                     </button>
                 </div>
             </div>
