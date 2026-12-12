@@ -829,18 +829,18 @@ section {
   justify-content: center;
   height: 100px;
   width: 100px;
-  background-color: #c4b5fd;
+  background-color: #0a0a0a;
   border-radius: 5px;
-  color: #312e81;
+  color: #c4b5fd;
   font-weight: 700;
   transition: 300ms;
-  outline: #a78bfa 2px solid;
+  outline: #c4b5fd 2px solid;
   outline-offset: 20;
 }
 
 .light-button button.bt .button-holder svg {
   height: 50px;
-  fill: #312e81;
+  fill: #c4b5fd;
   transition: 300ms;
 }
 
@@ -858,7 +858,7 @@ section {
   top: 0;
   width: 10px;
   height: 10px;
-  background-color: #c4b5fd;
+  background-color: #0a0a0a;
   border-radius: 10px;
   z-index: 2;
 }
