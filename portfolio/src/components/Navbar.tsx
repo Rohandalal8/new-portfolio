@@ -58,6 +58,8 @@ const Navbar = () => {
                 clearTimeout(hideTimer.current);
             }
 
+            if (!window.matchMedia("(min-width: 1280px)").matches) return;
+
             hideTimer.current = setTimeout(() => {
                 gsap.to(nav, {
                     opacity: 0,

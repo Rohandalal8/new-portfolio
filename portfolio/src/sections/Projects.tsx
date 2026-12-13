@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -6,144 +6,186 @@ import { useGSAP } from "@gsap/react";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const projects = [
+    {
+        name: "Hivbnb",
+        category: "STAYS & TRAVEL",
+        image: "/images/project1.png",
+        url: "https://hivbnb.vercel.app",
+        description: "A full-stack vacation rental platform for discovering stays, managing listings, and booking securely.",
+    },
+    {
+        name: "Prime Nova",
+        category: "E-COMMERCE",
+        image: "/images/project2.png",
+        url: "https://prime-novaa.vercel.app",
+        description: "A polished marketplace for handcrafted products, complete with order tracking and Razorpay payments.",
+    },
+    {
+        name: "Cravio",
+        category: "FOOD & DELIVERY",
+        image: "/images/project3.png",
+        url: "https://cravioo.vercel.app",
+        description: "A food delivery experience that makes finding restaurants, exploring menus, and ordering feel effortless.",
+    },
+    {
+        name: "MailGuard",
+        category: "EMAIL SECURITY",
+        image: "/images/project4.png",
+        url: "https://mailguardd.vercel.app",
+        description: "A Gmail-connected tool that scans incoming messages and helps flag spam and suspicious emails.",
+    },
+];
+
+const cardTransforms = [
+    "translate(-50%, -50%) translateZ(5rem) scale(1)",
+    "translate(-50%, -50%) translateX(var(--side-offset)) translateZ(-7rem) rotateY(24deg) scale(0.82)",
+    "translate(-50%, -50%) translateZ(-18rem) scale(0.68)",
+    "translate(-50%, -50%) translateX(calc(var(--side-offset) * -1)) translateZ(-7rem) rotateY(-24deg) scale(0.82)",
+];
+
 const Projects = () => {
     const sectionRef = useRef<HTMLElement | null>(null);
-    const carouselRef = useRef<HTMLDivElement | null>(null);
-    const projectRefs = useRef<Array<HTMLDivElement | null>>([]);
+    const stageRef = useRef<HTMLDivElement | null>(null);
+    const [rotationSteps, setRotationSteps] = useState(0);
+    const [isPaused, setIsPaused] = useState(false);
+    const activeIndex = (rotationSteps % projects.length + projects.length) % projects.length;
 
-    const scrollProjects = (direction: -1 | 1) => {
-        const carousel = carouselRef.current;
-        const firstProject = carousel?.firstElementChild;
-        if (!carousel || !(firstProject instanceof HTMLElement)) return;
-
-        const gap = Number.parseFloat(window.getComputedStyle(carousel).columnGap) || 0;
-        carousel.scrollBy({
-            left: direction * (firstProject.offsetWidth + gap),
-            behavior: "smooth",
-        });
+    const rotateProjects = (direction: -1 | 1) => {
+        setRotationSteps((current) => current + direction);
     };
 
-    useGSAP(() => {
-        projectRefs.current.forEach((card, index) => {
-            if (!card) return;
-            gsap.fromTo(card, { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 1, delay: 0.2 * (index + 1), scrollTrigger: { trigger: card, start: "top bottom-=1" } });
-        });
+    useEffect(() => {
+        if (isPaused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-        gsap.fromTo(sectionRef.current, { opacity: 0 }, { opacity: 1, duration: 1.5 });
-    }, []);
+        const intervalId = window.setInterval(() => {
+            if (!document.hidden) {
+                setRotationSteps((current) => current + 1);
+            }
+        }, 6500);
+
+        return () => window.clearInterval(intervalId);
+    }, [isPaused]);
+
+    useGSAP(() => {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+        gsap.fromTo(stageRef.current, { opacity: 0, y: 36 }, {
+            opacity: 1,
+            y: 0,
+            duration: 1,
+            ease: "power3.out",
+            scrollTrigger: { trigger: stageRef.current, start: "top 82%", once: true },
+        });
+    }, { scope: sectionRef });
 
     return (
-        <section id="projects" ref={sectionRef} className="app-showcase xl:min-h-screen">
-            <div className="w-full">
+        <section id="projects" ref={sectionRef} className="app-showcase projects-showcase xl:min-h-screen">
+            <div className="projects-content w-full">
                 <div className="projects-label">
-                <p className="text-indigo-300 mb-10 flex justify-center items-center font-semibold md:text-5xl text-3xl text-center tracking-[0.05em] uppercase relative w-fit mx-auto pb-3 after:content-[''] after:absolute after:left-1/2 after:-bottom-1 after:-translate-x-1/2 after:w-16 after:h-[2px] after:bg-gradient-to-r after:from-transparent after:via-indigo-400 after:to-transparent after:shadow-[0_0_12px_rgba(99,102,241,0.8)] ">
+                    <p className="text-indigo-300 mb-2 md:mb-3 flex justify-center items-center font-semibold md:text-5xl text-3xl text-center tracking-[0.05em] uppercase relative w-fit mx-auto pb-3 after:content-[''] after:absolute after:left-1/2 after:-bottom-1 after:-translate-x-1/2 after:w-16 after:h-[2px] after:bg-gradient-to-r after:from-transparent after:via-indigo-400 after:to-transparent after:shadow-[0_0_12px_rgba(99,102,241,0.8)]">
                         PROJECTS
                     </p>
+                    <p className="mb-2 text-center text-sm tracking-wide text-white/45 md:mb-1 md:text-base">
+                        A few things I&apos;ve been building
+                    </p>
                 </div>
-                <div className="relative">
-                    <div id="projects-carousel" className="showcaselayout" ref={carouselRef}>
-                    <div className="project-wrapper group" ref={(element) => { projectRefs.current[0] = element; }}>
-                        <div className="image-wrapper relative">
-                            <img src="/images/project1.png" alt="Hivbnb" />
-                            <a
-                                href="https://hivbnb.vercel.app"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="absolute top-4 right-4 z-20 flex h-12 w-12 items-center justify-center rounded-full bg-black/10 backdrop-blur-md text-black opacity-100 xl:opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 hover:scale-110"
-                            >
-                                <span className="text-xl">↗</span>
-                            </a>
-                        </div>
-                        <div className="text-content">
-                            <h2>Hivbnb</h2>
-                        </div>
-                        <div className="text-sm group-hover:text-white-50 group-hover:px-4 pb-5 transition-all duration-300">
-                            <p>Hivbnb is a full-stack vacation rental platform inspired by Airbnb. Users can explore properties, book stays, save wishlists, and securely pay online. Hosts can list and manage properties, while admins can monitor listings and bookings through a dedicated dashboard.</p>
-                        </div>
-                    </div>
 
-                    <div className="project-wrapper group" ref={(element) => { projectRefs.current[1] = element; }}>
-                        <div className="image-wrapper relative">
-                            <img src="/images/project2.png" alt="Prime Nova" />
-                            <a
-                                href="https://prime-novaa.vercel.app"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="absolute top-4 right-4 z-20 flex h-12 w-12 items-center justify-center rounded-full bg-white/10 backdrop-blur-md text-black opacity-100 xl:opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 hover:scale-110"
-                            >
-                                <span className="text-xl">↗</span>
-                            </a>
-                        </div>
-                        <div className="text-content">
-                            <h2>Prime Nova</h2>
-                        </div>
-                        <div className="text-sm group-hover:text-white-50 group-hover:px-4 pb-5 transition-all duration-300">
-                            <p>Prime Nova is a full-stack MERN e-commerce platform designed for handcrafted products. The platform provides a seamless shopping experience with secure authentication, product management, shopping cart functionality, order tracking, and online payments through Razorpay.</p>
-                        </div>
-                    </div>
+                <div
+                    className="project-stage"
+                    ref={stageRef}
+                    role="region"
+                    aria-label="Featured projects"
+                    aria-roledescription="carousel"
+                    onMouseEnter={() => setIsPaused(true)}
+                    onMouseLeave={() => setIsPaused(false)}
+                    onFocus={() => setIsPaused(true)}
+                    onBlur={() => setIsPaused(false)}
+                >
+                    <div className="project-orbit-track">
+                        {projects.map((project, index) => {
+                            const isActive = index === activeIndex;
+                            const position = (index - activeIndex + projects.length) % projects.length;
+                            const positionClass = ["is-active", "is-next", "is-far", "is-previous"][position];
 
-                    <div className="project-wrapper group" ref={(element) => { projectRefs.current[2] = element; }}>
-                        <div className="image-wrapper relative">
-                            <img src="/images/project3.png" alt="Cravio" />
-                            <a
-                                href="https://cravioo.vercel.app"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="absolute top-4 right-4 z-20 flex h-12 w-12 items-center justify-center rounded-full bg-white/10 backdrop-blur-md text-black opacity-100 xl:opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 hover:scale-110"
-                            >
-                                <span className="text-xl">↗</span>
-                            </a>
-                        </div>
-                        <div className="text-content">
-                            <h2>Cravio</h2>
-                        </div>
-                        <div className="text-sm group-hover:text-white-50 group-hover:px-4 pb-5 transition-all duration-300">
-                            <p>Cravio is a food delivery platform where users can explore restaurants, browse menus, and order their favorite meals with ease. Its intuitive experience makes discovering food and getting it delivered simple and convenient.</p>
-                        </div>
+                            return (
+                                <article
+                                    className={`project-wrapper group ${positionClass}`}
+                                    key={project.name}
+                                    aria-label={`${index + 1} of ${projects.length}: ${project.name}`}
+                                    aria-roledescription="slide"
+                                    aria-hidden={!isActive}
+                                    style={{
+                                        transform: cardTransforms[position],
+                                    }}
+                                >
+                                    <div className="image-wrapper">
+                                        <img src={project.image} alt={`${project.name} project preview`} />
+                                        <span className="project-orbit" aria-hidden="true" />
+                                        <span className="project-count">
+                                            <span>{String(index + 1).padStart(2, "0")}</span>
+                                            <span className="project-count-divider" />
+                                            <span>{String(projects.length).padStart(2, "0")}</span>
+                                        </span>
+                                        <span className="project-category">{project.category}</span>
+                                        <a
+                                            href={project.url}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            aria-label={`Visit ${project.name} live project`}
+                                            tabIndex={isActive ? 0 : -1}
+                                            className="project-link"
+                                        >
+                                            <span aria-hidden="true">↗</span>
+                                        </a>
+                                        <div className="project-overlay">
+                                            <p className="project-eyebrow">SELECTED WORK</p>
+                                            <h2>{project.name}</h2>
+                                            <p className="project-description">{project.description}</p>
+                                        </div>
+                                    </div>
+                                </article>
+                            );
+                        })}
                     </div>
+                </div>
 
-                    <div className="project-wrapper group" ref={(element) => { projectRefs.current[3] = element; }}>
-                        <div className="image-wrapper relative">
-                            <img src="/images/project4.png" alt="MailGuard" />
-                            <a
-                                href="https://mailguardd.vercel.app"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label="View MailGuard project"
-                                className="absolute top-4 right-4 z-20 flex h-12 w-12 items-center justify-center rounded-full bg-white/10 backdrop-blur-md text-black opacity-100 xl:opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 hover:scale-110"
-                            >
-                                <span className="text-xl">↗</span>
-                            </a>
-                        </div>
-                        <div className="text-content">
-                            <h2>MailGuard</h2>
-                        </div>
-                        <div className="text-sm group-hover:text-white-50 group-hover:px-4 pb-5 transition-all duration-300">
-                            <p>MailGuard connects with your Gmail to scan incoming emails and help identify spam and scam messages, making it easier to spot suspicious mail.</p>
-                        </div>
-                    </div>
-                    </div>
+                <div className="project-controls">
                     <button
                         type="button"
-                        aria-label="Scroll to previous project"
-                        aria-controls="projects-carousel"
-                        onClick={() => scrollProjects(-1)}
-                        className="group absolute left-2 top-48 z-20 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-slate-950/85 text-white shadow-[inset_0_2px_8px_rgba(99,102,241,0.3),inset_0_-4px_8px_rgba(0,0,0,0.8)] backdrop-blur-xl transition-all duration-300 hover:scale-110 hover:border-indigo-300/70 hover:bg-indigo-500/90 hover:shadow-[inset_0_2px_12px_rgba(165,180,252,0.45),inset_0_-4px_10px_rgba(0,0,0,0.7)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300 md:top-[15vh] xl:top-[20vh]"
+                        aria-label="Show previous project"
+                        onClick={() => rotateProjects(-1)}
+                        className="project-carousel-button"
                     >
-                        <ChevronLeft size={22} strokeWidth={2.5} aria-hidden="true" />
+                        <ChevronLeft size={20} strokeWidth={2} aria-hidden="true" />
                     </button>
+                    <div className="project-pagination" aria-live="polite">
+                        <span>{String(activeIndex + 1).padStart(2, "0")}</span>
+                        <span className="project-pagination-divider" />
+                        <span>{String(projects.length).padStart(2, "0")}</span>
+                    </div>
+                    <div className="project-dots" aria-label="Choose a project">
+                        {projects.map((project, index) => (
+                            <button
+                                type="button"
+                                key={project.name}
+                                aria-label={`Show ${project.name}`}
+                                aria-current={index === activeIndex ? "true" : undefined}
+                                onClick={() => setRotationSteps((current) => current + index - activeIndex)}
+                                className={`project-dot${index === activeIndex ? " is-active" : ""}`}
+                            />
+                        ))}
+                    </div>
                     <button
                         type="button"
-                        aria-label="Scroll to next project"
-                        aria-controls="projects-carousel"
-                        onClick={() => scrollProjects(1)}
-                        className="group absolute right-2 top-48 z-20 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-slate-950/85 text-white shadow-[inset_0_2px_8px_rgba(99,102,241,0.3),inset_0_-4px_8px_rgba(0,0,0,0.8)] backdrop-blur-xl transition-all duration-300 hover:scale-110 hover:border-indigo-300/70 hover:bg-indigo-500/90 hover:shadow-[inset_0_2px_12px_rgba(165,180,252,0.45),inset_0_-4px_10px_rgba(0,0,0,0.7)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300 md:top-[15vh] xl:top-[20vh]"
+                        aria-label="Show next project"
+                        onClick={() => rotateProjects(1)}
+                        className="project-carousel-button"
                     >
-                        <ChevronRight size={22} strokeWidth={2.5} aria-hidden="true" />
+                        <ChevronRight size={20} strokeWidth={2} aria-hidden="true" />
                     </button>
                 </div>
             </div>
-
         </section>
     );
 }
